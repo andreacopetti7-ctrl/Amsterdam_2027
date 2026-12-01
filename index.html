@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amsterdam 2027 · Guida & Piano di Viaggio (Gruppo di 4)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #F8FAFC;
+            color: #0F172A;
+            padding-bottom: 84px; /* Spazio per la barra fissa su mobile */
+        }
+        @media (min-width: 768px) {
+            body {
+                padding-bottom: 24px;
+            }
+        }
+        .font-mono-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-variant-numeric: tabular-nums;
+        }
+        /* Nasconde scrollbar orizzontali mantendo lo scorrimento fluido */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Stile pulito input numerici */
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-blue-600 selection:text-white">
+
+    <!-- ===================================================================== -->
+    <!-- BARRA SUPERIORE FISSA CON RIEPILOGO SEMPRE A PORTATA DI MANO            -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-blue-700 text-white flex items-center justify-center font-extrabold text-lg shrink-0 shadow-sm">
+                    🇳🇱
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-base sm:text-lg font-extrabold text-slate-900 truncate">Amsterdam 2027</h1>
+                        <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200">
+                            4 Adulti · 19–25 Feb
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-500 truncate">
+                        Alloggio: <strong class="text-slate-800" id="header-stay-name">House of Adam</strong> · <span id="header-nights-badge" class="font-semibold text-emerald-700">5 notti</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Badge Quota a Testa Live -->
+            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                <div class="text-right bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Quota a Testa</div>
+                    <div class="font-mono-num text-base sm:text-lg font-extrabold text-emerald-800 leading-tight" id="header-pp-total">543 €</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- NAVIGAZIONE DESKTOP (4 TAB GRANDI) -->
+        <div class="hidden md:block bg-slate-50/90 border-t border-slate-200">
+            <div class="max-w-6xl mx-auto px-6 py-2 grid grid-cols-4 gap-2">
+                <button onclick="switchTab('schedule')" id="dtab-schedule" class="d-tab py-2.5 px-4 rounded-xl text-sm font-bold flex items-center justify-center gap-2 transition bg-blue-700 text-white shadow-sm">
+                    <span>🕒</span><span>1. Orari & Rientro</span>
+                </button>
+                <button onclick="switchTab('stays')" id="dtab-stays" class="d-tab py-2.5 px-4 rounded-xl text-sm font-bold flex items-center justify-center gap-2 transition bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">
+                    <span>🏠</span><span>2. Dove Dormire</span>
+                </button>
+                <button onclick="switchTab('budget')" id="dtab-budget" class="d-tab py-2.5 px-4 rounded-xl text-sm font-bold flex items-center justify-center gap-2 transition bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">
+                    <span>💶</span><span>3. Quanto Costa</span>
+                </button>
+                <button onclick="switchTab('guide')" id="dtab-guide" class="d-tab py-2.5 px-4 rounded-xl text-sm font-bold flex items-center justify-center gap-2 transition bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">
+                    <span>🗺️</span><span>4. Cosa Fare & Regole</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- CONTENUTO PRINCIPALE                                                  -->
+    <!-- ===================================================================== -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-8 space-y-6">
+
+        <!-- ================================================================= -->
+        <!-- SCHEDA 1: ORARI & STRATEGIA RIENTRO                               -->
+        <!-- ================================================================= -->
+        <section id="sec-schedule" class="space-y-6">
+            <!-- Riepilogo Rapido 4 Pillole -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+                    <div class="text-xs font-bold text-slate-500 uppercase">Volo Andata</div>
+                    <div class="font-mono-num text-lg font-extrabold text-blue-700 mt-1">Ven 19 Feb · 09:20</div>
+                    <div class="text-xs text-slate-600 mt-0.5">CAG → Charleroi (11:40)</div>
+                </div>
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+                    <div class="text-xs font-bold text-slate-500 uppercase">FlixBus Diretto</div>
+                    <div class="font-mono-num text-lg font-extrabold text-emerald-700 mt-1">12:45 → 17:15</div>
+                    <div class="text-xs text-slate-600 mt-0.5">CRL → AMS Sloterdijk</div>
+                </div>
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+                    <div class="text-xs font-bold text-slate-500 uppercase">Volo Ritorno</div>
+                    <div class="font-mono-num text-lg font-extrabold text-blue-700 mt-1">Gio 25 Feb · 09:20</div>
+                    <div class="text-xs text-slate-600 mt-0.5">Charleroi → CAG (11:40)</div>
+                </div>
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+                    <div class="text-xs font-bold text-slate-500 uppercase">Bagagli Gruppo</div>
+                    <div class="font-mono-num text-lg font-extrabold text-amber-600 mt-1">2×20kg + 4 Zaini</div>
+                    <div class="text-xs text-slate-600 mt-0.5">1 stiva ogni 2 persone</div>
+                </div>
+            </div>
+
+            <!-- SELETTORE STRATEGIA RIENTRO (SINCRONIZZATO) -->
+            <div class="bg-white rounded-2xl p-5 sm:p-6 border-2 border-blue-200 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-md bg-blue-100 text-blue-800 text-xs font-extrabold uppercase tracking-wide">
+                            Scelta Fondamentale del Gruppo
+                        </span>
+                        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">Come gestiamo il rientro per il volo delle 09:20?</h2>
+                    </div>
+                    <span class="text-xs text-slate-500">Aggiorna automaticamente notti, orari e prezzi</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+                    <!-- Opzione A -->
+                    <button onclick="setReturnStrategy('A')" id="strat-A" class="text-left p-4 rounded-2xl border-2 border-blue-700 bg-blue-50/70 transition relative">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[11px] font-extrabold uppercase">Consigliata · Risparmio</span>
+                            <span class="font-mono-num text-xs font-extrabold text-blue-800">5 Notti AMS</span>
+                        </div>
+                        <div class="font-extrabold text-slate-900 text-base mt-2">Opzione A · FlixBus Notturno</div>
+                        <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">
+                            Mercoledì 24 Febbraio giornata intera ad Amsterdam (bagagli in deposito), poi <strong>FlixBus diretto alle 23:15 → Charleroi alle 05:30</strong> del 25 Feb. Risparmiamo 1 notte di alloggio e abbiamo 2 ore di margine per il check-in!
+                        </p>
+                    </button>
+
+                    <!-- Opzione B -->
+                    <button onclick="setReturnStrategy('B')" id="strat-B" class="text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 transition">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[11px] font-extrabold uppercase">Comoda · Letto</span>
+                            <span class="font-mono-num text-xs font-extrabold text-slate-600">5 AMS + 1 CRL</span>
+                        </div>
+                        <div class="font-extrabold text-slate-900 text-base mt-2">Opzione B · Bus Pom. + Hotel CRL</div>
+                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                            Mercoledì 24 Febbraio <strong>FlixBus alle 13:30 → Charleroi alle 18:00</strong>. Dormiamo in letto accanto al terminal (<em>Ibis Budget Charleroi Airport</em>, ~85 € per 2 camere) e sveglia comoda alle 07:00.
+                        </p>
+                    </button>
+
+                    <!-- Opzione C -->
+                    <button onclick="setReturnStrategy('C')" id="strat-C" class="text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 transition">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-extrabold uppercase">6 Notti AMS</span>
+                            <span class="font-mono-num text-xs font-extrabold text-slate-600">6 Notti AMS</span>
+                        </div>
+                        <div class="font-extrabold text-slate-900 text-base mt-2">Opzione C · 6 Notti ad Amsterdam</div>
+                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                            Dormiamo anche la notte del 24 Febbraio ad Amsterdam. <strong>Attenzione:</strong> nessun bus o treno pubblico arriva a Charleroi entro le 07:20 partendo la mattina del 25; serve un transfer privato/auto alle 03:30 di notte.
+                        </p>
+                    </button>
+                </div>
+            </div>
+
+            <!-- TIMELINE ANDATA E RITORNO AFFIANCATE -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- CARD ANDATA: VENERDÌ 19 FEBBRAIO -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
+                        <div>
+                            <div class="text-xs font-bold uppercase tracking-wider text-blue-300">Viaggio di Andata</div>
+                            <h3 class="text-lg font-extrabold">Venerdì 19 Febbraio 2027</h3>
+                        </div>
+                        <span class="font-mono-num text-xs font-bold bg-white/15 px-3 py-1 rounded-full">CAG ✈ CRL 🚌 AMS</span>
+                    </div>
+
+                    <div class="p-5 sm:p-6 space-y-5">
+                        <!-- Step 1 -->
+                        <div class="flex gap-3.5">
+                            <div class="flex flex-col items-center">
+                                <span class="w-8 h-8 rounded-full bg-blue-100 text-blue-700 font-mono-num text-xs font-extrabold flex items-center justify-center shrink-0">07:20</span>
+                                <div class="w-0.5 flex-1 bg-slate-200 my-1"></div>
+                            </div>
+                            <div class="pb-2">
+                                <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">Ritrovo a Cagliari Elmas (CAG)</h4>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-0.5">2 ore prima del volo per consegnare le <strong>2 valigie da 20 kg</strong> al banco bagagli Ryanair (chiusura drop-off ore 08:40).</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="flex gap-3.5">
+                            <div class="flex flex-col items-center">
+                                <span class="w-8 h-8 rounded-full bg-blue-700 text-white font-mono-num text-xs font-extrabold flex items-center justify-center shrink-0">09:20</span>
+                                <div class="w-0.5 flex-1 bg-slate-200 my-1"></div>
+                            </div>
+                            <div class="pb-2">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">Volo Diretto Ryanair FR4416</h4>
+                                    <span class="font-mono-num text-xs font-bold bg-blue-50 text-blue-700 px-2 py-0.5 rounded border border-blue-200">09:20 → 11:40 (2h 20m)</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Atterraggio a <strong>Bruxelles South Charleroi (CRL)</strong>.</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="flex gap-3.5">
+                            <div class="flex flex-col items-center">
+                                <span class="w-8 h-8 rounded-full bg-amber-100 text-amber-800 font-mono-num text-xs font-extrabold flex items-center justify-center shrink-0">11:40</span>
+                                <div class="w-0.5 flex-1 bg-slate-200 my-1"></div>
+                            </div>
+                            <div class="pb-2">
+                                <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">Ritiro 2 Valigie & Parcheggio Bus (65 min)</h4>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Charleroi è un terminal compatto: ritiro valigie al nastro e 3 minuti a piedi fino agli stalli bus esterni.</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div class="flex gap-3.5">
+                            <div class="flex flex-col items-center">
+                                <span class="w-8 h-8 rounded-full bg-emerald-600 text-white font-mono-num text-xs font-extrabold flex items-center justify-center shrink-0">12:45</span>
+                                <div class="w-0.5 flex-1 bg-slate-200 my-1"></div>
+                            </div>
+                            <div class="pb-2">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">FlixBus Diretto per Amsterdam Sloterdijk</h4>
+                                    <span class="font-mono-num text-xs font-bold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded border border-emerald-200">12:45 → 17:15 (4h 30m)</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Nessun cambio a Bruxelles. Le 2 valigie da 20 kg viaggiano in stiva incluse nel biglietto.</p>
+                                <div class="mt-2 p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+                                    <strong>🛡️ Piano B anti-ritardo:</strong> se l'aereo tardasse, c'è la corsa FlixBus successiva delle <strong class="font-mono-num">14:15 → 18:45</strong>.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 5 -->
+                        <div class="flex gap-3.5">
+                            <div class="flex flex-col items-center">
+                                <span class="w-8 h-8 rounded-full bg-slate-900 text-white font-mono-num text-xs font-extrabold flex items-center justify-center shrink-0">17:25</span>
+                            </div>
+                            <div>
+                                <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">Treno Sprinter per il Centro & Check-in</h4>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-0.5" id="outbound-last-mile">
+                                    Da Sloterdijk partono treni NS Sprinter ogni 10 minuti per <strong>Amsterdam Centraal</strong> (solo 6 minuti, <strong>3,40 €</strong> passando la carta contactless). Poi a piedi/tram fino a <strong class="text-blue-700">House of Adam</strong>.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD RITORNO (DINAMICA IN BASE ALL'OPZIONE A / B / C) -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="bg-blue-800 text-white px-5 py-4 flex items-center justify-between">
+                        <div>
+                            <div class="text-xs font-bold uppercase tracking-wider text-blue-200" id="ret-card-subtitle">Viaggio di Ritorno · Opzione A</div>
+                            <h3 class="text-lg font-extrabold" id="ret-card-title">Mer 24 Sera → Gio 25 Febbraio 2027</h3>
+                        </div>
+                        <span class="font-mono-num text-xs font-bold bg-white/15 px-3 py-1 rounded-full" id="ret-card-badge">AMS 🚌 CRL ✈ CAG</span>
+                    </div>
+
+                    <div class="p-5 sm:p-6 space-y-5" id="ret-card-steps">
+                        <!-- Popolato dinamicamente via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- SCHEDA 2: DOVE DORMIRE (ENTRO 1 KM DAL CENTRO + LINK BOOKING)     -->
+        <!-- ================================================================= -->
+        <section id="sec-stays" class="hidden space-y-6">
+            <!-- Box Spiegazione Calendari + Ricerca Globale 1 km -->
+            <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                    <div class="space-y-2 max-w-2xl">
+                        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-xs font-extrabold">
+                            <span>💡 Nota importante sulle prenotazioni per Febbraio 2027</span>
+                        </div>
+                        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Appartamenti e Hotel già aperti (entro 1 km dal Centro)</h2>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            Su Booking.com molti proprietari privati aprono i calendari esattamente <strong>12 mesi prima</strong> (da Febbraio 2026 in poi), mentre le <strong>8 strutture qui sotto</strong> hanno già le tariffe aperte e prenotabili per <strong>4 adulti</strong> dal <strong id="stays-dates-text">19 al 24 Febbraio 2027 (5 notti)</strong>.
+                        </p>
+                    </div>
+
+                    <div class="shrink-0">
+                        <a id="global-booking-link" href="https://www.booking.com/searchresults.it.html?ss=Amsterdam&checkin=2027-02-19&checkout=2027-02-24&group_adults=4&no_rooms=1&order=price&nflt=distance%3D1000" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-extrabold text-xs sm:text-sm shadow-sm transition">
+                            <span>🔍 Cerca tutti su Booking entro 1 km</span>
+                            <span>↗</span>
+                        </a>
+                        <div class="text-[11px] text-slate-500 text-center mt-1.5 font-mono-num" id="global-booking-caption">
+                            19–24 Feb 2027 · 4 Adulti · Raggio 1 km
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filtri Rapidi -->
+                <div class="mt-5 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="setStayFilter('all')" id="sf-all" class="stay-flt px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-white transition">
+                            Tutti (8)
+                        </button>
+                        <button onclick="setStayFilter('apartment')" id="sf-apartment" class="stay-flt px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                            🍳 Appartamenti con Cucina (4)
+                        </button>
+                        <button onclick="setStayFilter('within1km')" id="sf-within1km" class="stay-flt px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                            📍 Entro 1 km dal Centro (6)
+                        </button>
+                        <button onclick="setStayFilter('under1000')" id="sf-under1000" class="stay-flt px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                            💶 Sotto i 1.000 € Netti (6)
+                        </button>
+                    </div>
+                    <div class="text-xs text-emerald-700 font-semibold">
+                        🍳 Con cucina risparmiamo circa 15 €/giorno a testa su colazioni e cene
+                    </div>
+                </div>
+            </div>
+
+            <!-- Griglia Alloggi -->
+            <div id="stays-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- Popolato da JS -->
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- SCHEDA 3: QUANTO COSTA (CALCOLATORE SEMPLICE & DIVISO PER 4)      -->
+        <!-- ================================================================= -->
+        <section id="sec-budget" class="hidden space-y-6">
+            <!-- Top Riepilogo Gigante -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                    <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Totale Gruppo (4 Persone)</div>
+                    <div class="font-mono-num text-3xl font-extrabold text-slate-900 mt-1" id="calc-group-total">2.172 €</div>
+                    <div class="text-xs text-slate-500 mt-1">Include voli, 2 valigie, bus, alloggio, tasse e cassa cibo/extra</div>
+                </div>
+
+                <div class="bg-emerald-600 text-white rounded-2xl p-5 shadow-sm">
+                    <div class="text-xs font-bold uppercase tracking-wider text-emerald-100">Quota a Testa (Tutto Incluso)</div>
+                    <div class="font-mono-num text-3xl font-extrabold mt-1" id="calc-pp-total">543 €</div>
+                    <div class="text-xs text-emerald-100 mt-1">Viaggio + Alloggio + Spesa/Cibo + Trasporti locali</div>
+                </div>
+
+                <div class="bg-blue-700 text-white rounded-2xl p-5 shadow-sm">
+                    <div class="text-xs font-bold uppercase tracking-wider text-blue-200">Solo Spese Fisse Prenotazione</div>
+                    <div class="font-mono-num text-3xl font-extrabold mt-1" id="calc-pp-fixed">415 €</div>
+                    <div class="text-xs text-blue-200 mt-1">Voli + 2 Valigie + FlixBus + Alloggio (+tasse) a testa</div>
+                </div>
+            </div>
+
+            <!-- Barra Visiva Ripartizione -->
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+                <div class="flex items-center justify-between text-xs font-bold text-slate-600">
+                    <span>Composizione del Budget</span>
+                    <span id="calc-strategy-label" class="text-blue-700">Strategia: Opzione A (5 notti AMS + Bus Notturno)</span>
+                </div>
+                <div class="w-full h-4 rounded-full bg-slate-100 overflow-hidden flex" id="budget-bar">
+                    <div id="bar-flights" class="bg-blue-600 h-full transition-all duration-300" style="width: 18%"></div>
+                    <div id="bar-bus" class="bg-teal-500 h-full transition-all duration-300" style="width: 12%"></div>
+                    <div id="bar-stay" class="bg-amber-500 h-full transition-all duration-300" style="width: 50%"></div>
+                    <div id="bar-extra" class="bg-emerald-500 h-full transition-all duration-300" style="width: 20%"></div>
+                </div>
+                <div class="flex flex-wrap gap-4 text-xs text-slate-600 pt-1">
+                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-blue-600"></span> Voli + 2 Valigie (<strong id="leg-flights">390 €</strong>)</span>
+                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-teal-500"></span> FlixBus A/R (<strong id="leg-bus">256 €</strong>)</span>
+                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-amber-500"></span> Alloggio + Tasse (<strong id="leg-stay">1.087 €</strong>)</span>
+                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-emerald-500"></span> Cassa Cibo & OVpay (<strong id="leg-extra">439 €</strong>)</span>
+                </div>
+            </div>
+
+            <!-- Controlli +/- Touch-Friendly -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <!-- Colonna Sinistra: Trasporti -->
+                <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-5">
+                    <h3 class="text-base font-extrabold text-slate-900 border-b border-slate-100 pb-3">1. Voli, Valigie & Bus (Totale 4 Persone)</h3>
+
+                    <!-- Riga Voli -->
+                    <div class="flex items-center justify-between gap-3">
+                        <div>
+                            <div class="font-bold text-sm text-slate-900">Voli Ryanair A/R (4 persone)</div>
+                            <div class="text-xs text-slate-500">Tariffa base con zaino piccolo (~62,50 €/testa)</div>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="stepInput('inp-flights', -10)" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 font-extrabold text-slate-700 text-lg">−</button>
+                            <div class="relative w-24">
+                                <input type="number" id="inp-flights" value="250" oninput="recalcBudget()" class="w-full text-center font-mono-num font-extrabold text-sm py-2 px-2 rounded-xl border border-slate-300 bg-slate-50">
+                                <span class="absolute right-2.5 top-2 text-xs font-bold text-slate-400">€</span>
+                            </div>
+                            <button onclick="stepInput('inp-flights', 10)" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 font-extrabold text-slate-700 text-lg">+</button>
+                        </div>
+                    </div>
+
+                    <!-- Riga 2 Valigie -->
+                    <div class="flex items-center justify-between gap-3 pt-3 border-t border-slate-100">
+                        <div>
+                            <div class="font-bold text-sm text-slate-900">2 Valigie da 20 kg A/R</div>
+                            <div class="text-xs text-slate-500">Divise in 4 persone (<span id="sub-bags-pp" class="font-semibold text-slate-700">35 €/testa</span>)</div>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="stepInput('inp-bags', -10)" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 font-extrabold text-slate-700 text-lg">−</button>
+                            <div class="relative w-24">
+                                <input type="number" id="inp-bags" value="140" oninput="recalcBudget()" class="w-full text-center font-mono-num font-extrabold text-sm py-2 px-2 rounded-xl border border-slate-300 bg-slate-50">
+                                <span class="absolute right-2.5 top-2 text-xs font-bold text-slate-400">€</span>
+                            </div>
+                            <button onclick="stepInput('inp-bags', 10)" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 font-extrabold text-slate-700 text-lg">+</button>
+                        </div>
+                    </div>
+
+                    <!-- Riga FlixBus -->
+                    <div class="flex items-center justify-between gap-3 pt-3 border-t border-slate-100">
+                        <div>
+                            <div class="font-bold text-sm text-slate-900">FlixBus Diretto A/R (4 persone)</div>
+                            <div class="text-xs text-slate-500">Charleroi ↔ Sloterdijk (<span id="sub-bus-pp" class="font-semibold text-slate-700">64 €/testa</span>)</div>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="stepInput('inp-bus', -8)" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 font-extrabold text-slate-700 text-lg">−</button>
+                            <div class="relative w-24">
+                                <input type="number" id="inp-bus" value="256" oninput="recalcBudget()" class="w-full text-center font-mono-num font-extrabold text-sm py-2 px-2 rounded-xl border border-slate-300 bg-slate-50">
+                                <span class="absolute right-2.5 top-2 text-xs font-bold text-slate-400">€</span>
+                            </div>
+                            <button onclick="stepInput('inp-bus', 8)" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 font-extrabold text-slate-700 text-lg">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Colonna Destra: Alloggio & Cassa Comune -->
+                <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-5">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                        <h3 class="text-base font-extrabold text-slate-900">2. Alloggio & Cassa Comune</h3>
+                        <button onclick="switchTab('stays')" class="text-xs font-extrabold text-blue-700 hover:underline">Cambia alloggio →</button>
+                    </div>
+
+                    <!-- Box Alloggio Selezionato -->
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <span class="font-extrabold text-sm text-slate-900" id="calc-stay-title">House of Adam (5 notti)</span>
+                            <span class="font-mono-num font-extrabold text-sm text-amber-700" id="calc-stay-gross">1.087 €</span>
+                        </div>
+                        <div class="text-xs text-slate-600 flex justify-between">
+                            <span>Tariffa netta: <strong id="calc-stay-net">966 €</strong></span>
+                            <span>Tassa soggiorno AMS (12,5%): <strong id="calc-stay-tax">+121 €</strong></span>
+                        </div>
+                        <div id="calc-extra-night-row" class="hidden pt-1.5 border-t border-slate-200 text-xs text-blue-800 flex justify-between font-bold">
+                            <span id="calc-extra-night-label">Notte extra Charleroi (Opzione B):</span>
+                            <span class="font-mono-num" id="calc-extra-night-val">+85 €</span>
+                        </div>
+                    </div>
+
+                    <!-- Riga Cassa Comune Cibo/Extra -->
+                    <div class="flex items-center justify-between gap-3 pt-1">
+                        <div>
+                            <div class="font-bold text-sm text-slate-900">Cassa Cibo, Spesa & Tram (4 pax)</div>
+                            <div class="text-xs text-slate-500" id="calc-kitchen-note">Ridotta perché l'alloggio ha cucina! (~110 €/testa)</div>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="stepInput('inp-extra', -20)" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 font-extrabold text-slate-700 text-lg">−</button>
+                            <div class="relative w-24">
+                                <input type="number" id="inp-extra" value="440" oninput="recalcBudget()" class="w-full text-center font-mono-num font-extrabold text-sm py-2 px-2 rounded-xl border border-slate-300 bg-slate-50">
+                                <span class="absolute right-2.5 top-2 text-xs font-bold text-slate-400">€</span>
+                            </div>
+                            <button onclick="stepInput('inp-extra', 20)" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 font-extrabold text-slate-700 text-lg">+</button>
+                        </div>
+                    </div>
+
+                    <!-- Pulsante Condividi WhatsApp -->
+                    <button onclick="copyWhatsAppPlan()" class="w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-extrabold text-sm shadow-sm transition flex items-center justify-center gap-2">
+                        <span>📲 Condividi su WhatsApp / Copia Riepilogo</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- SCHEDA 4: COSA FARE GIORNO PER GIORNO & REGOLE PRATICHE           -->
+        <!-- ================================================================= -->
+        <section id="sec-guide" class="hidden space-y-6">
+            <!-- Regole d'Oro (3 Card) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                    <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-extrabold text-lg mb-3">💳</div>
+                    <h3 class="font-extrabold text-slate-900 text-base">OVpay: Niente Biglietti Cartacei</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                        Su treni NS, metro e tram GVB basta avvicinare la <strong>carta contactless o Apple/Google Pay</strong> al lettore quando salite e quando scendete. Importante: ognuno dei 4 deve usare una carta o telefono diverso.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                    <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center font-extrabold text-lg mb-3">🧳</div>
+                    <h3 class="font-extrabold text-slate-900 text-base">Regola 2 Valigie da 20 kg</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                        Prenotate per tutti e 4 la tariffa <strong>Ryanair Basic</strong> (zaino max 40×20×25 cm) e aggiungete le 2 valigie da 20 kg solo su 2 passeggeri. Su FlixBus ciascuno ha diritto gratis a 1 valigia in stiva + 1 bagaglio a mano.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-extrabold text-lg mb-3">🧥</div>
+                    <h3 class="font-extrabold text-slate-900 text-base">Clima Febbraio & Prenotazioni</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                        A febbraio le temperature sono tra <strong>0°C e 7°C</strong> con vento umido: portate giacca antivento impermeabile, sciarpa e scarpe comode. Le prese elettriche sono europee (no adattatore).
+                    </p>
+                </div>
+            </div>
+
+            <!-- Itinerario Giorno per Giorno (Accordion interattivo) -->
+            <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+                <div class="mb-4">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-blue-700">Programma Completo</span>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Itinerario Giorno per Giorno (19 – 25 Febbraio 2027)</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">Tocca un giorno per aprire orari e consigli pratici</p>
+                </div>
+
+                <div class="space-y-2.5" id="days-accordion">
+                    <!-- Popolato da JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- BARRA FISSA IN BASSO SU SMARTPHONE (4 TAB A PORTATA DI POLLICE)       -->
+    <!-- ===================================================================== -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 shadow-[0_-4px_12px_rgba(15,23,42,0.06)]">
+        <div class="grid grid-cols-4 h-16">
+            <button onclick="switchTab('schedule')" id="mtab-schedule" class="m-tab flex flex-col items-center justify-center gap-0.5 text-blue-700 font-extrabold">
+                <span class="text-lg leading-none">🕒</span>
+                <span class="text-[11px]">1. Orari</span>
+            </button>
+            <button onclick="switchTab('stays')" id="mtab-stays" class="m-tab flex flex-col items-center justify-center gap-0.5 text-slate-500 font-semibold">
+                <span class="text-lg leading-none">🏠</span>
+                <span class="text-[11px]">2. Alloggi</span>
+            </button>
+            <button onclick="switchTab('budget')" id="mtab-budget" class="m-tab flex flex-col items-center justify-center gap-0.5 text-slate-500 font-semibold">
+                <span class="text-lg leading-none">💶</span>
+                <span class="text-[11px]">3. Costi</span>
+            </button>
+            <button onclick="switchTab('guide')" id="mtab-guide" class="m-tab flex flex-col items-center justify-center gap-0.5 text-slate-500 font-semibold">
+                <span class="text-lg leading-none">🗺️</span>
+                <span class="text-[11px]">4. Guida</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- NOTIFICA TOAST -->
+    <div id="toast" class="fixed bottom-20 md:bottom-6 right-4 left-4 md:left-auto md:w-96 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2.5 transform translate-y-24 opacity-0 pointer-events-none transition-all duration-300 z-50">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+        <span id="toast-text">Messaggio copiato!</span>
+    </div>
+
+    <script>
+        // =====================================================================
+        // DATI VERIFICATI DEL VIAGGIO
+        // =====================================================================
+        const staysData = [
+            {
+                id: 'house-of-adam',
+                type: 'apartment',
+                distanceM: 950,
+                badge: 'APPARTAMENTO · #1 QUALITÀ/PREZZO',
+                name: 'House of Adam',
+                address: 'Plantage Parklaan 16 · 950m dal Centro',
+                rating: '4.2',
+                nightlyNet: 193,
+                net5Nights: 966,
+                hasKitchen: true,
+                freeCancel: true,
+                features: 'Suite/Appartamento per 4 adulti con angolo cottura (frigo, microonde, bollitore, stoviglie), bagno privato e cancellazione gratuita.',
+                bookingQuery: 'House of Adam Amsterdam'
+            },
+            {
+                id: 'adams-canal-house',
+                type: 'apartment',
+                distanceM: 300,
+                badge: 'APPARTAMENTO SU CANALE · 300M CENTRO',
+                name: "Adam's Canal House",
+                address: 'Geldersekade 16 · 300m da Centraal/Centro',
+                rating: '4.2',
+                nightlyNet: 266,
+                net5Nights: 1330,
+                hasKitchen: true,
+                freeCancel: true,
+                features: 'Appartamento storico con vista canale a 3 minuti a piedi da Amsterdam Centraal, kitchenette attrezzata e bagno privato.',
+                bookingQuery: "Adam's Canal House Amsterdam"
+            },
+            {
+                id: 'yays-salthouse',
+                type: 'apartment',
+                distanceM: 1400,
+                badge: 'APPARTAMENTO COMPLETO · JORDAAN',
+                name: 'YAYS Amsterdam Salthouse Canal by Numa',
+                address: 'Zoutkeetsgracht · 1,4 km dal Centro',
+                rating: '4.4',
+                nightlyNet: 198,
+                net5Nights: 992,
+                hasKitchen: true,
+                freeCancel: false,
+                features: 'Vero appartamento completo su canale con cucina attrezzata (fuochi, forno, lavastoviglie) e self check-in digitale 24/7.',
+                bookingQuery: 'YAYS Amsterdam Salthouse Canal by Numa'
+            },
+            {
+                id: 'numa-docklands',
+                type: 'apartment',
+                distanceM: 1800,
+                badge: 'APPARTAMENTO MODERNO · VOTO 4.7',
+                name: 'Numa Amsterdam Docklands',
+                address: 'Ertskade 115 · 1,8 km dal Centro',
+                rating: '4.7',
+                nightlyNet: 194,
+                net5Nights: 969,
+                hasKitchen: true,
+                freeCancel: false,
+                features: 'Appartamento moderno per 4 adulti con cucina completa, macchina caffè e self check-in automatico 24/7.',
+                bookingQuery: 'Numa Amsterdam Docklands'
+            },
+            {
+                id: 'hotel-damrak-inn',
+                type: 'hotel',
+                distanceM: 250,
+                badge: 'HOTEL PIENO CENTRO · COLAZIONE INCLUSA',
+                name: 'Hotel Damrak Inn',
+                address: 'Damrak 49 · 250m da Piazza Dam',
+                rating: '3.3',
+                nightlyNet: 155,
+                net5Nights: 773,
+                hasKitchen: false,
+                freeCancel: false,
+                features: 'Camera quadrupla privata sul viale principale Damrak a 3 minuti a piedi da Piazza Dam, con colazione inclusa.',
+                bookingQuery: 'Hotel Damrak Inn Amsterdam'
+            },
+            {
+                id: 'hotel-central-staytion',
+                type: 'hotel',
+                distanceM: 300,
+                badge: 'HOTEL 300M DA CENTRAAL & DAM',
+                name: 'Hotel Central Staytion',
+                address: 'Martelaarsgracht 10 · 300m da Piazza Dam',
+                rating: '4.3',
+                nightlyNet: 182,
+                net5Nights: 909,
+                hasKitchen: false,
+                freeCancel: false,
+                features: 'Camera quadrupla moderna a 4 minuti a piedi dalla stazione Centraal e da Piazza Dam, bagno privato.',
+                bookingQuery: 'Hotel Central Staytion Amsterdam'
+            },
+            {
+                id: 'the-bulldog-hotel',
+                type: 'hotel',
+                distanceM: 200,
+                badge: 'HOTEL ICONICO SUL CANALE · 200M DAM',
+                name: 'The Bulldog Hotel',
+                address: 'Oudezijds Voorburgwal 220 · 200m da Piazza Dam',
+                rating: '4.4',
+                nightlyNet: 187,
+                net5Nights: 934,
+                hasKitchen: false,
+                freeCancel: true,
+                features: 'Camera quadrupla privata nel cuore storico sui canali, lounge panoramica e terrazza per il gruppo.',
+                bookingQuery: 'The Bulldog Hotel Amsterdam'
+            },
+            {
+                id: 'hotel-cc',
+                type: 'hotel',
+                distanceM: 300,
+                badge: 'HOTEL SUI CANALI · 300M DA DAM',
+                name: 'Hotel CC',
+                address: 'Warmoesstraat 42 · 300m da Piazza Dam',
+                rating: '4.0',
+                nightlyNet: 224,
+                net5Nights: 1121,
+                hasKitchen: false,
+                freeCancel: false,
+                features: 'Camera quadrupla in edifici storici del XVII secolo, reception 24h con deposito bagagli comodo per l’ultimo giorno.',
+                bookingQuery: 'Hotel CC Amsterdam'
+            }
+        ];
+
+        const itineraryDays = [
+            {
+                day: 'Venerdì 19 Febbraio · Arrivo & Primo Giro sui Canali',
+                tag: 'Giorno 1',
+                details: '09:20 volo Ryanair da Cagliari → 11:40 Charleroi. 12:45 FlixBus diretto → 17:15 Amsterdam Sloterdijk. Treno Sprinter (6 min) per Centraal, check-in in struttura, spesa al supermercato Albert Heijn e passeggiata serale tra Damrak e i canali illuminati.'
+            },
+            {
+                day: 'Sabato 20 Febbraio · Piazza Dam, Begijnhof & Quartiere Jordaan',
+                tag: 'Giorno 2',
+                details: 'Mattina: Piazza Dam, Palazzo Reale, il cortile segreto gratuito del Begijnhof e il Mercato dei Fiori galleggiante (Bloemenmarkt). Pomeriggio: esplorazione delle Nove Stradine (De 9 Straatjes) e del quartiere Jordaan. Consiglio: prenotare con mesi di anticipo il biglietto online per la Casa di Anna Frank.'
+            },
+            {
+                day: 'Domenica 21 Febbraio · Museumplein & Vondelpark',
+                tag: 'Giorno 3',
+                details: 'Mattina dedicata ai grandi musei a Museumplein: Museo Van Gogh oppure Rijksmuseum (prenotare online fascia oraria 09:30). Pomeriggio: relax nel Vondelpark, aperitivo a Leidseplein e crociera di 1 ora sui canali (~16 €/testa).'
+            },
+            {
+                day: 'Lunedì 22 Febbraio · Quartiere De Pijp & Heineken Experience',
+                tag: 'Giorno 4',
+                details: 'Mattina tra le bancarelle dell’Albert Cuyp Market nel quartiere De Pijp (assaggiate gli Stroopwafels caldi e le aringhe olandesi). Pomeriggio: visita alla Heineken Experience (~23 €/testa con 2 birre incluse) e passeggiata al tramonto sul ponte Magere Brug.'
+            },
+            {
+                day: 'Martedì 23 Febbraio · Traghetto Gratuito per NDSM Wharf (o Zaanse Schans)',
+                tag: 'Giorno 5',
+                details: 'Dietro Amsterdam Centraal prendete il traghetto gratuito F4 per NDSM-Werf (ex cantiere navale pieno di street art e locali sul fiume IJ come Pllek) oppure il F3 per salire sull’A’DAM Lookout. In alternativa, gita di mezza giornata ai mulini a vento di Zaanse Schans (17 min di treno Sprinter).'
+            },
+            {
+                day: 'Mercoledì 24 Febbraio · Ultimi Acquisti & Partenza per il Belgio',
+                tag: 'Giorno 6',
+                details: 'Entro le 11:00 check-out e deposito delle 2 valigie in struttura (o nei locker della stazione). Giornata libera per ultimi acquisti di formaggi Gouda e souvenir. In serata trasferimento a Sloterdijk per il bus verso Charleroi (in base alla strategia scelta).'
+            },
+            {
+                day: 'Giovedì 25 Febbraio · Imbarco a Charleroi & Rientro a Cagliari',
+                tag: 'Giorno 7',
+                details: 'Arrivo al terminal di Charleroi entro le 07:20 per imbarcare le 2 valigie da 20 kg. Decollo Ryanair alle 09:20 e arrivo a Cagliari Elmas alle 11:40.'
+            }
+        ];
+
+        // =====================================================================
+        // STATO APPLICAZIONE
+        // =====================================================================
+        let currentTab = 'schedule';
+        let returnStrategy = 'A'; // 'A' (5 notti + bus notte), 'B' (5 notti + hotel CRL), 'C' (6 notti AMS)
+        let selectedStayId = 'house-of-adam';
+        let currentStayFilter = 'all';
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderReturnCard();
+            renderStays();
+            renderItinerary();
+            recalcBudget();
+        });
+
+        // =====================================================================
+        // NAVIGAZIONE TAB (DESKTOP + MOBILE)
+        // =====================================================================
+        function switchTab(tabName) {
+            currentTab = tabName;
+            ['schedule', 'stays', 'budget', 'guide'].forEach(t => {
+                document.getElementById(`sec-${t}`).classList.toggle('hidden', t !== tabName);
+
+                const dBtn = document.getElementById(`dtab-${t}`);
+                if (t === tabName) {
+                    dBtn.className = 'd-tab py-2.5 px-4 rounded-xl text-sm font-bold flex items-center justify-center gap-2 transition bg-blue-700 text-white shadow-sm';
+                } else {
+                    dBtn.className = 'd-tab py-2.5 px-4 rounded-xl text-sm font-bold flex items-center justify-center gap-2 transition bg-white text-slate-700 border border-slate-200 hover:bg-slate-100';
+                }
+
+                const mBtn = document.getElementById(`mtab-${t}`);
+                if (t === tabName) {
+                    mBtn.className = 'm-tab flex flex-col items-center justify-center gap-0.5 text-blue-700 font-extrabold';
+                } else {
+                    mBtn.className = 'm-tab flex flex-col items-center justify-center gap-0.5 text-slate-500 font-semibold';
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // =====================================================================
+        // STRATEGIA RIENTRO (A / B / C)
+        // =====================================================================
+        function setReturnStrategy(opt) {
+            returnStrategy = opt;
+            ['A', 'B', 'C'].forEach(key => {
+                const card = document.getElementById(`strat-${key}`);
+                if (key === opt) {
+                    card.className = 'text-left p-4 rounded-2xl border-2 border-blue-700 bg-blue-50/70 transition relative';
+                } else {
+                    card.className = 'text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 transition';
+                }
+            });
+
+            renderReturnCard();
+            renderStays();
+            recalcBudget();
+        }
+
+        function renderReturnCard() {
+            const sub = document.getElementById('ret-card-subtitle');
+            const title = document.getElementById('ret-card-title');
+            const steps = document.getElementById('ret-card-steps');
+
+            if (returnStrategy === 'A') {
+                sub.textContent = 'Viaggio di Ritorno · Opzione A (Consigliata)';
+                title.textContent = 'Mer 24 Sera → Gio 25 Febbraio 2027';
+                steps.innerHTML = `
+                    <div class="flex gap-3.5">
+                        <div class="flex flex-col items-center">
+                            <span class="w-8 h-8 rounded-full bg-amber-100 text-amber-800 font-mono-num text-xs font-extrabold flex items-center justify-center shrink-0">11:00</span>
+                            <div class="w-0.5 flex-1 bg-slate-200 my-1"></div>
+                        </div>
+                        <div class="pb-2">
+                            <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">Check-out & Deposito 2 Valigie (Mer 24 Feb)</h4>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Lasciate le 2 valigie nel deposito della struttura o nei locker di Centraal/Sloterdijk e godetevi tutta l'ultima giornata in città.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-3.5">
+                        <div class="flex flex-col items-center">
+                            <span class="w-8 h-8 rounded-full bg-blue-700 text-white font-mono-num text-xs font-extrabold flex items-center justify-center shrink-0">23:15</span>
+                            <div class="w-0.5 flex-1 bg-slate-200 my-1"></div>
+                        </div>
+                        <div class="pb-2">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">FlixBus Notturno Diretto → Charleroi (CRL)</h4>
+                                <span class="font-mono-num text-xs font-bold bg-blue-50 text-blue-700 px-2 py-0.5 rounded border border-blue-200">23:15 → 05:30</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Partenza da Amsterdam Sloterdijk alle 23:15 e arrivo direttamente davanti al terminal partenze di Charleroi alle <strong>05:30</strong> del 25 Febbraio.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-3.5">
+                        <div class="flex flex-col items-center">
+                            <span class="w-8 h-8 rounded-full bg-emerald-600 text-white font-mono-num text-xs font-extrabold flex items-center justify-center shrink-0">07:20</span>
+                            <div class="w-0.5 flex-1 bg-slate-200 my-1"></div>
+                        </div>
+                        <div class="pb-2">
+                            <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">Colazione & Imbarco 2 Valigie (2h di margine)</h4>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Con arrivo alle 05:30 avete quasi 2 ore prima dell'apertura drop-off delle 07:20 (chiusura 08:40).</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-3.5">
+                        <div class="flex flex-col items-center">
+                            <span class="w-8 h-8 rounded-full bg-slate-900 text-white font-mono-num text-xs font-extrabold flex items-center justify-center shrink-0">09:20</span>
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">Volo Diretto Ryanair CRL → Cagliari (CAG)</h4>
+                                <span class="font-mono-num text-xs font-bold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded border border-emerald-200">09:20 → 11:40</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Rientro a Cagliari Elmas prima di pranzo.</p>
+                        </div>
+                    </div>
+                `;
+            } else if (returnStrategy === 'B') {
+                sub.textContent = 'Viaggio di Ritorno · Opzione B (Notte a Charleroi)';
+                title.textContent = 'Mer 24 Pomeriggio → Gio 25 Febbraio 2027';
+                steps.innerHTML = `
+                    <div class="flex gap-3.5">
+                        <div class="flex flex-col items-center">
+                            <span class="w-8 h-8 rounded-full bg-amber-100 text-amber-800 font-mono-num text-xs font-extrabold flex items-center justify-center shrink-0">11:00</span>
+                            <div class="w-0.5 flex-1 bg-slate-200 my-1"></div>
+                        </div>
+                        <div class="pb-2">
+                            <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">Check-out & Spostamento a Sloterdijk</h4>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Check-out dall'alloggio di Amsterdam e arrivo a Sloterdijk entro le 13:00.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-3.5">
+                        <div class="flex flex-col items-center">
+                            <span class="w-8 h-8 rounded-full bg-blue-700 text-white font-mono-num text-xs font-extrabold flex items-center justify-center shrink-0">13:30</span>
+                            <div class="w-0.5 flex-1 bg-slate-200 my-1"></div>
+                        </div>
+                        <div class="pb-2">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">FlixBus Pomeridiano Diretto → Charleroi</h4>
+                                <span class="font-mono-num text-xs font-bold bg-blue-50 text-blue-700 px-2 py-0.5 rounded border border-blue-200">13:30 → 18:00</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Viaggio diurno comodo con arrivo a Charleroi alle 18:00.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-3.5">
+                        <div class="flex flex-col items-center">
+                            <span class="w-8 h-8 rounded-full bg-emerald-600 text-white font-mono-num text-xs font-extrabold flex items-center justify-center shrink-0">18:30</span>
+                            <div class="w-0.5 flex-1 bg-slate-200 my-1"></div>
+                        </div>
+                        <div class="pb-2">
+                            <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">Notte in Hotel Accanto all'Aeroporto (~85 €)</h4>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Pernottamento all'<em>Ibis Budget Charleroi Airport</em> (2 camere doppie). Sveglia comoda alle 07:00 e imbarco bagagli alle 07:30.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-3.5">
+                        <div class="flex flex-col items-center">
+                            <span class="w-8 h-8 rounded-full bg-slate-900 text-white font-mono-num text-xs font-extrabold flex items-center justify-center shrink-0">09:20</span>
+                        </div>
+                        <div>
+                            <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">Volo Diretto Ryanair CRL → Cagliari (11:40)</h4>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Rientro riposati a Cagliari.</p>
+                        </div>
+                    </div>
+                `;
+            } else {
+                sub.textContent = 'Viaggio di Ritorno · Opzione C (6 Notti ad Amsterdam)';
+                title.textContent = 'Giovedì 25 Febbraio 2027 (Transfer Notturno)';
+                steps.innerHTML = `
+                    <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-medium">
+                        <strong>Avviso importante:</strong> con check-out il 25 Febbraio ad Amsterdam nessun bus o treno pubblico arriva a Charleroi prima delle 07:20 (il primo Eurostar parte alle 06:15 e arriva alle 08:13 a Bruxelles). Serve noleggio auto o transfer privato.
+                    </div>
+                    <div class="flex gap-3.5">
+                        <div class="flex flex-col items-center">
+                            <span class="w-8 h-8 rounded-full bg-blue-700 text-white font-mono-num text-xs font-extrabold flex items-center justify-center shrink-0">03:30</span>
+                            <div class="w-0.5 flex-1 bg-slate-200 my-1"></div>
+                        </div>
+                        <div class="pb-2">
+                            <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">Check-out Anticipato & Partenza da Amsterdam</h4>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Trasferimento privato o auto a noleggio (~250 km, 3 ore) fino a Charleroi con arrivo alle 06:45.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-3.5">
+                        <div class="flex flex-col items-center">
+                            <span class="w-8 h-8 rounded-full bg-slate-900 text-white font-mono-num text-xs font-extrabold flex items-center justify-center shrink-0">09:20</span>
+                        </div>
+                        <div>
+                            <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">Volo Diretto Ryanair CRL → Cagliari (11:40)</h4>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Drop-off valigie alle 07:20 e volo di rientro.</p>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // =====================================================================
+        // SEZIONE 2: ALLOGGI & LINK BOOKING PULITI
+        // =====================================================================
+        function setStayFilter(flt) {
+            currentStayFilter = flt;
+            ['all', 'apartment', 'within1km', 'under1000'].forEach(key => {
+                const btn = document.getElementById(`sf-${key}`);
+                if (key === flt) {
+                    btn.className = 'stay-flt px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-white transition';
+                } else {
+                    btn.className = 'stay-flt px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+                }
+            });
+            renderStays();
+        }
+
+        function getBookingUrl(query, checkoutDate) {
+            const params = new URLSearchParams({
+                ss: query,
+                checkin: '2027-02-19',
+                checkout: checkoutDate,
+                group_adults: '4',
+                no_rooms: '1'
+            });
+            return `https://www.booking.com/searchresults.it.html?${params.toString()}`;
+        }
+
+        function renderStays() {
+            const grid = document.getElementById('stays-grid');
+            grid.innerHTML = '';
+
+            const nights = returnStrategy === 'C' ? 6 : 5;
+            const checkoutDate = returnStrategy === 'C' ? '2027-02-25' : '2027-02-24';
+            const dateLabel = returnStrategy === 'C' ? '19 al 25 Febbraio 2027 (6 notti)' : '19 al 24 Febbraio 2027 (5 notti)';
+
+            document.getElementById('stays-dates-text').textContent = dateLabel;
+            document.getElementById('global-booking-link').href =
+                `https://www.booking.com/searchresults.it.html?ss=Amsterdam&checkin=2027-02-19&checkout=${checkoutDate}&group_adults=4&no_rooms=1&order=price&nflt=distance%3D1000`;
+            document.getElementById('global-booking-caption').textContent =
+                `19–${checkoutDate.slice(-2)} Feb 2027 · 4 Adulti · Raggio 1 km`;
+
+            let list = staysData;
+            if (currentStayFilter === 'apartment') {
+                list = staysData.filter(s => s.type === 'apartment');
+            } else if (currentStayFilter === 'within1km') {
+                list = staysData.filter(s => s.distanceM <= 1000);
+            } else if (currentStayFilter === 'under1000') {
+                list = staysData.filter(s => s.net5Nights < 1000);
+            }
+
+            list.forEach(stay => {
+                const isSelected = stay.id === selectedStayId;
+                const netTotal = returnStrategy === 'C' ? stay.net5Nights + stay.nightlyNet : stay.net5Nights;
+                const cityTax = Math.round(netTotal * 0.125);
+                const grossTotal = netTotal + cityTax;
+                const ppTotal = Math.round(grossTotal / 4);
+                const bookingLink = getBookingUrl(stay.bookingQuery, checkoutDate);
+
+                const distLabel = stay.distanceM <= 1000
+                    ? `📍 ${stay.distanceM}m dal Centro`
+                    : `📍 ${(stay.distanceM / 1000).toFixed(1).replace('.', ',')} km dal Centro`;
+
+                const card = document.createElement('div');
+                card.className = `bg-white rounded-2xl p-5 flex flex-col justify-between transition border-2 ${
+                    isSelected ? 'border-blue-700 shadow-md ring-2 ring-blue-100' : 'border-slate-200 shadow-sm hover:border-slate-300'
+                }`;
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold ${
+                                stay.type === 'apartment'
+                                    ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                                    : 'bg-blue-50 text-blue-800 border border-blue-200'
+                            }">${stay.badge}</span>
+                            <span class="font-mono-num text-xs font-extrabold bg-slate-100 text-slate-800 px-2.5 py-1 rounded-lg">★ ${stay.rating}</span>
+                        </div>
+
+                        <h3 class="text-lg font-extrabold text-slate-900">${stay.name}</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">${stay.address}</p>
+
+                        <div class="flex flex-wrap gap-1.5 mt-3">
+                            <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-bold">${distLabel}</span>
+                            ${stay.hasKitchen ? `<span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-bold">🍳 Cucina / Angolo cottura</span>` : ''}
+                            ${stay.freeCancel ? `<span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold">✓ Cancellazione gratuita</span>` : ''}
+                        </div>
+
+                        <p class="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed bg-slate-50 p-3 rounded-xl border border-slate-100">
+                            ${stay.features}
+                        </p>
+                    </div>
+
+                    <div class="mt-5 pt-4 border-t border-slate-100">
+                        <div class="flex items-end justify-between mb-3.5">
+                            <div>
+                                <div class="text-xs text-slate-500">${nights} notti (4 adulti) + tassa 12,5%</div>
+                                <div class="font-mono-num text-2xl font-extrabold text-slate-900">${grossTotal.toLocaleString('it-IT')} €</div>
+                                <div class="text-xs text-slate-500">Netto ${netTotal.toLocaleString('it-IT')} € · <strong class="text-emerald-700">${ppTotal} € a testa</strong></div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <button onclick="selectStay('${stay.id}')" class="py-2.5 px-3 rounded-xl text-xs font-extrabold transition ${
+                                isSelected
+                                    ? 'bg-blue-700 text-white'
+                                    : 'bg-slate-900 hover:bg-slate-800 text-white'
+                            }">
+                                ${isSelected ? '✓ Alloggio Scelto' : 'Scegli questo alloggio'}
+                            </button>
+
+                            <a href="${bookingLink}" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl text-xs font-extrabold bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 text-center transition flex items-center justify-center gap-1">
+                                <span>Apri su Booking.com</span>
+                                <span>↗</span>
+                            </a>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function selectStay(id) {
+            selectedStayId = id;
+            const stay = staysData.find(s => s.id === id);
+
+            // Aggiorna automaticamente la cassa cibo se l'alloggio ha cucina
+            const extraInput = document.getElementById('inp-extra');
+            if (stay && stay.hasKitchen) {
+                extraInput.value = 440; // ~110€/testa con spesa in appartamento
+            } else {
+                extraInput.value = 680; // ~170€/testa senza cucina
+            }
+
+            renderStays();
+            recalcBudget();
+            showToast(`Alloggio impostato: ${stay.name}`);
+        }
+
+        // =====================================================================
+        // SEZIONE 3: CALCOLATORE BUDGET SEMPLIFICATO
+        // =====================================================================
+        function stepInput(id, delta) {
+            const el = document.getElementById(id);
+            const current = parseInt(el.value, 10) || 0;
+            el.value = Math.max(0, current + delta);
+            recalcBudget();
+        }
+
+        function recalcBudget() {
+            const flightsTot = parseInt(document.getElementById('inp-flights').value, 10) || 0;
+            const bagsTot = parseInt(document.getElementById('inp-bags').value, 10) || 0;
+            const busTot = parseInt(document.getElementById('inp-bus').value, 10) || 0;
+            const extraTot = parseInt(document.getElementById('inp-extra').value, 10) || 0;
+
+            const stay = staysData.find(s => s.id === selectedStayId) || staysData[0];
+            const nights = returnStrategy === 'C' ? 6 : 5;
+            const netStay = returnStrategy === 'C' ? stay.net5Nights + stay.nightlyNet : stay.net5Nights;
+            const cityTax = Math.round(netStay * 0.125);
+            const grossStay = netStay + cityTax;
+
+            const extraNightCost = returnStrategy === 'B' ? 85 : (returnStrategy === 'C' ? 160 : 0);
+
+            const fixedGroup = flightsTot + bagsTot + busTot + grossStay + extraNightCost;
+            const fixedPP = Math.round(fixedGroup / 4);
+
+            const grandGroup = fixedGroup + extraTot;
+            const grandPP = Math.round(grandGroup / 4);
+
+            // Aggiorna Header Fisso
+            document.getElementById('header-stay-name').textContent = stay.name;
+            document.getElementById('header-nights-badge').textContent = `${nights} notti`;
+            document.getElementById('header-pp-total').textContent = `${grandPP} €`;
+
+            // Aggiorna Outbound Last Mile
+            document.getElementById('outbound-last-mile').innerHTML =
+                `Da Sloterdijk partono treni NS Sprinter ogni 10 minuti per <strong>Amsterdam Centraal</strong> (solo 6 minuti, <strong>3,40 €</strong> passando la carta contactless). Poi a piedi/tram fino a <strong class="text-blue-700">${stay.name}</strong>.`;
+
+            // Aggiorna Card Riepilogo Costi
+            document.getElementById('calc-group-total').textContent = `${grandGroup.toLocaleString('it-IT')} €`;
+            document.getElementById('calc-pp-total').textContent = `${grandPP} €`;
+            document.getElementById('calc-pp-fixed').textContent = `${fixedPP} €`;
+
+            document.getElementById('sub-bags-pp').textContent = `${Math.round(bagsTot / 4)} €/testa`;
+            document.getElementById('sub-bus-pp').textContent = `${Math.round(busTot / 4)} €/testa`;
+
+            document.getElementById('calc-stay-title').textContent = `${stay.name} (${nights} notti)`;
+            document.getElementById('calc-stay-gross').textContent = `${grossStay.toLocaleString('it-IT')} €`;
+            document.getElementById('calc-stay-net').textContent = `${netStay.toLocaleString('it-IT')} €`;
+            document.getElementById('calc-stay-tax').textContent = `+${cityTax} €`;
+
+            const extraRow = document.getElementById('calc-extra-night-row');
+            if (returnStrategy === 'B') {
+                extraRow.classList.remove('hidden');
+                document.getElementById('calc-extra-night-label').textContent = 'Notte extra Charleroi (Opzione B):';
+                document.getElementById('calc-extra-night-val').textContent = '+85 €';
+            } else if (returnStrategy === 'C') {
+                extraRow.classList.remove('hidden');
+                document.getElementById('calc-extra-night-label').textContent = 'Transfer notturno AMS → CRL (Opzione C):';
+                document.getElementById('calc-extra-night-val').textContent = '+160 €';
+            } else {
+                extraRow.classList.add('hidden');
+            }
+
+            const ppExtra = Math.round(extraTot / 4);
+            document.getElementById('calc-kitchen-note').textContent = stay.hasKitchen
+                ? `Ridotta perché l'alloggio ha cucina! (~${ppExtra} €/testa)`
+                : `Senza cucina in camera (~${ppExtra} €/testa per pasti fuori)`;
+
+            const stratNames = {
+                A: 'Strategia: Opzione A (5 notti AMS + Bus Notturno)',
+                B: 'Strategia: Opzione B (5 notti AMS + Hotel Charleroi)',
+                C: 'Strategia: Opzione C (6 notti AMS + Transfer Notturno)'
+            };
+            document.getElementById('calc-strategy-label').textContent = stratNames[returnStrategy];
+
+            // Aggiorna Barra Visiva Colorata
+            const totForBar = Math.max(1, grandGroup);
+            const flightsAndBags = flightsTot + bagsTot;
+            const stayAndOpt = grossStay + extraNightCost;
+
+            document.getElementById('bar-flights').style.width = `${(flightsAndBags / totForBar) * 100}%`;
+            document.getElementById('bar-bus').style.width = `${(busTot / totForBar) * 100}%`;
+            document.getElementById('bar-stay').style.width = `${(stayAndOpt / totForBar) * 100}%`;
+            document.getElementById('bar-extra').style.width = `${(extraTot / totForBar) * 100}%`;
+
+            document.getElementById('leg-flights').textContent = `${flightsAndBags} €`;
+            document.getElementById('leg-bus').textContent = `${busTot} €`;
+            document.getElementById('leg-stay').textContent = `${stayAndOpt.toLocaleString('it-IT')} €`;
+            document.getElementById('leg-extra').textContent = `${extraTot} €`;
+        }
+
+        // =====================================================================
+        // SEZIONE 4: ACCORDION ITINERARIO GIORNO PER GIORNO
+        // =====================================================================
+        function renderItinerary() {
+            const box = document.getElementById('days-accordion');
+            box.innerHTML = '';
+
+            itineraryDays.forEach((item, idx) => {
+                const isOpen = idx === 0;
+                const el = document.createElement('div');
+                el.className = 'border border-slate-200 rounded-xl overflow-hidden';
+                el.innerHTML = `
+                    <button onclick="toggleDay(${idx})" class="w-full px-4 py-3.5 bg-slate-50 hover:bg-slate-100 flex items-center justify-between gap-3 text-left transition">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="px-2 py-0.5 rounded bg-blue-700 text-white font-mono-num text-[11px] font-extrabold shrink-0">${item.tag}</span>
+                            <span class="font-extrabold text-xs sm:text-sm text-slate-900 truncate">${item.day}</span>
+                        </div>
+                        <span id="day-arrow-${idx}" class="text-slate-500 font-bold text-sm transition-transform ${isOpen ? 'rotate-180' : ''}">▼</span>
+                    </button>
+                    <div id="day-body-${idx}" class="${isOpen ? '' : 'hidden'} px-4 py-3.5 bg-white text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100">
+                        ${item.details}
+                    </div>
+                `;
+                box.appendChild(el);
+            });
+        }
+
+        function toggleDay(idx) {
+            const body = document.getElementById(`day-body-${idx}`);
+            const arrow = document.getElementById(`day-arrow-${idx}`);
+            body.classList.toggle('hidden');
+            arrow.classList.toggle('rotate-180');
+        }
+
+        // =====================================================================
+        // CONDIVISIONE WHATSAPP & TOAST
+        // =====================================================================
+        function copyWhatsAppPlan() {
+            const stay = staysData.find(s => s.id === selectedStayId) || staysData[0];
+            const checkoutDate = returnStrategy === 'C' ? '2027-02-25' : '2027-02-24';
+            const bookingLink = getBookingUrl(stay.bookingQuery, checkoutDate);
+            const fixedPP = document.getElementById('calc-pp-fixed').textContent;
+            const grandPP = document.getElementById('calc-pp-total').textContent;
+
+            const retLine = returnStrategy === 'A'
+                ? 'Mer 24 Feb ore 23:15 FlixBus Notturno Diretto → Charleroi 05:30 del 25 Feb'
+                : (returnStrategy === 'B'
+                    ? 'Mer 24 Feb ore 13:30 FlixBus → Charleroi 18:00 + Hotel Aeroporto'
+                    : 'Gio 25 Feb check-out + Transfer notturno verso Charleroi');
+
+            const summary = `🇳🇱 *AMSTERDAM 2027 · PIANO GRUPPO (4 ADULTI)*\n\n` +
+                `✈️ *Voli Diretti Ryanair CAG ↔ Charleroi (CRL)*\n` +
+                `• Andata: Ven 19 Feb · 09:20 → 11:40\n` +
+                `• Ritorno: Gio 25 Feb · 09:20 → 11:40\n` +
+                `• Bagagli: 4 Zaini (40×20×25) + 2 Valigie 20kg condivise\n\n` +
+                `🚌 *FlixBus Diretto CRL ↔ Amsterdam Sloterdijk*\n` +
+                `• Andata: Ven 19 Feb · 12:45 → 17:15 (riserva 14:15)\n` +
+                `• Ritorno: ${retLine}\n\n` +
+                `🏠 *Alloggio Scelto*\n` +
+                `• ${stay.name} (${stay.address})\n` +
+                `• Link Booking: ${bookingLink}\n\n` +
+                `💶 *QUOTA STIMATA A TESTA*\n` +
+                `• Solo Voli + Valigie + Bus + Alloggio (+tasse): *${fixedPP}*\n` +
+                `• Tutto Incluso (Cibo/Spesa + OVpay): *${grandPP}*`;
+
+            const ta = document.createElement('textarea');
+            ta.value = summary;
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast('Riepilogo copiato! Incollalo su WhatsApp.');
+            } catch (e) {
+                showToast('Copia non riuscita.');
+            }
+            document.body.removeChild(ta);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-text').textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3200);
+        }
+    </script>
+</body>
+</html>
